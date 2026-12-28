@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fb923c" />
+      <stop offset="52%" stop-color="#ea580c" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+    <linearGradient id="crust" x1="14" y1="14" x2="50" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef3c7" />
+      <stop offset="100%" stop-color="#fcd34d" />
+    </linearGradient>
+    <linearGradient id="cheeseLeft" x1="16" y1="22" x2="32" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#ffedd5" />
+    </linearGradient>
+    <linearGradient id="cheeseRight" x1="32" y1="22" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fed7aa" />
+      <stop offset="100%" stop-color="#fdba74" />
+    </linearGradient>
+  </defs>
+  <!-- Full-bleed rounded tile -->
+  <rect width="64" height="64" rx="14" fill="url(#bg)" />
+  <rect x="1" y="1" width="62" height="62" rx="13" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.5" />
+  <!-- Depth shadow under sculpted low-poly slice -->
+  <polygon points="13,22 32,16 51,22 32,55" fill="#7c2d12" fill-opacity="0.34" transform="translate(0 3)" />
+  <!-- Faceted crust crown (two angled low-poly quads) -->
+  <polygon points="13,21 32,13 32,22 17,26" fill="url(#crust)" />
+  <polygon points="51,21 32,13 32,22 47,26" fill="#f59e0b" />
+  <!-- Sculpted low-poly slice facets (left highlight + right mid-tone) -->
+  <polygon points="17,26 32,22 32,53" fill="url(#cheeseLeft)" />
+  <polygon points="47,26 32,22 32,53" fill="url(#cheeseRight)" />
+  <!-- Bold low-poly pepperoni / poly accents -->
+  <polygon points="24,29 29,28 29,34 24,35" fill="#dc2626" />
+  <polygon points="35,34 40,32 39,38 34,40" fill="#b91c1c" />
+  <polygon points="28,41 32,40 32,46 29,46" fill="#ea580c" />
+</svg>

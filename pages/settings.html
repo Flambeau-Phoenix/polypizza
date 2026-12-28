@@ -1,0 +1,146 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="/_ohmygame/plugin-ui.css" />
+    <script type="module" src="/_ohmygame/ui/1/index.js"></script>
+    <script type="module" src="settings.js"></script>
+    <style>
+      :root {
+        --brand: #f97316;
+        --brand-ink: #fb923c;
+        --omg-accent: var(--brand);
+      }
+      :root[data-appearance="light"] {
+        --brand: #ea580c;
+        --brand-ink: #c2410c;
+      }
+
+      body {
+        padding: var(--space-3) var(--space-4);
+        background: var(--color-surface);
+      }
+      .settings-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: var(--space-3);
+        align-items: stretch;
+      }
+      @media (max-width: 580px) {
+        .settings-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .card-panel {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        padding: var(--space-3);
+        border-radius: var(--radius-lg);
+        background: var(--color-surface-raised);
+        border: 1px solid var(--color-border);
+        min-width: 0;
+      }
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-2);
+      }
+      .card-title {
+        font-size: var(--text-md);
+        font-weight: var(--weight-semibold);
+      }
+      .card-desc {
+        font-size: var(--text-sm);
+        color: var(--color-text-secondary);
+        line-height: 1.45;
+      }
+      .accent-link {
+        color: var(--brand-ink);
+        text-decoration: none;
+        font-weight: var(--weight-medium);
+      }
+      .accent-link:hover {
+        text-decoration: underline;
+      }
+      .code-hint {
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        padding: 6px 8px;
+        border-radius: var(--radius-sm);
+        background: var(--color-stage);
+        border: 1px solid var(--color-hairline);
+        color: var(--color-text-secondary);
+        overflow-wrap: anywhere;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-2);
+      }
+      .field-stack {
+        display: grid;
+        gap: var(--space-2);
+      }
+      .site-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-2);
+        flex-wrap: wrap;
+      }
+      .field-label {
+        font-size: var(--text-sm);
+        font-weight: var(--weight-medium);
+        color: var(--color-text);
+      }
+      .saved-pill {
+        font-size: var(--text-xs);
+        color: var(--color-success);
+        font-weight: var(--weight-medium);
+      }
+      .saved-pill[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="settings-grid">
+      <section class="card-panel">
+        <div class="card-head">
+          <span id="auth-title" class="card-title"></span>
+          <omg-status id="conn-status" tone="neutral"></omg-status>
+        </div>
+        <div id="auth-desc" class="card-desc"></div>
+        <div class="code-hint">omg plugin config polypizza apiKey &lt;YOUR_KEY&gt;</div>
+        <div class="row">
+          <omg-button id="btn-test" variant="primary" size="sm"></omg-button>
+          <omg-button id="btn-copy-cmd" size="sm"></omg-button>
+          <a id="api-link" class="accent-link" href="https://poly.pizza/settings/api" target="_blank" rel="noreferrer"></a>
+        </div>
+      </section>
+
+      <section class="card-panel">
+        <div class="card-head">
+          <span id="prefs-title" class="card-title"></span>
+          <span id="saved-pill" class="saved-pill" hidden></span>
+        </div>
+        <div class="field-stack">
+          <div class="site-row">
+            <span id="site-label" class="field-label"></span>
+            <omg-segmented id="default-site" value="poly">
+              <option value="poly">Poly</option>
+              <option value="psx">PSX</option>
+            </omg-segmented>
+          </div>
+          <omg-input id="default-dir" size="sm" value="assets/models/polypizza"></omg-input>
+          <omg-select id="default-license" size="sm" value="all"></omg-select>
+          <omg-switch id="default-thumb"></omg-switch>
+          <omg-switch id="default-meta"></omg-switch>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
