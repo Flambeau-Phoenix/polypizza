@@ -1,0 +1,75 @@
+{
+  "name": "polypizza",
+  "displayName": {
+    "en": "Poly Pizza",
+    "zh-CN": "Poly Pizza"
+  },
+  "version": "0.1.0",
+  "description": {
+    "en": "Search, preview, and import free low-poly and PSX 3D models from Poly Pizza as GLB with automatic CC-BY credits.",
+    "zh-CN": "检索、预览并导入 Poly Pizza 与 PSX Pizza 免费低多边形 3D 模型（GLB），自动记录 CC-BY 署名。"
+  },
+  "about": {
+    "en": "Integrates Poly Pizza API v1.1 (and PSX Pizza via site=psx) directly into OhMyGame. Search thousands of free low-poly 3D models by keyword, category, license (CC0 / CC-BY), animation, and triangle count; browse curated lists and creators; download verified GLB (or FBX when available) models with local ID caching and optional thumbnails; and automatically maintain CREDITS.md for CC-BY assets.",
+    "zh-CN": "将 Poly Pizza API v1.1（以及通过 site=psx 切换的 PSX Pizza 复古低模库）接入 OhMyGame。支持按关键词、分类、协议（CC0 / CC-BY）、动画状态和面数范围筛选模型，浏览精选列表与作者主页，下载经校验的 GLB（或可用的 FBX）文件并按模型 ID 自动缓存、可选保存缩略图，同时自动为 CC-BY 模型维护 CREDITS.md 署名。"
+  },
+  "homepage": "https://poly.pizza",
+  "icon": "assets/icon.svg",
+  "categories": [
+    "3d",
+    "art"
+  ],
+  "secrets": {
+    "apiKey": {
+      "title": {
+        "en": "Poly Pizza API Key",
+        "zh-CN": "Poly Pizza API 密钥"
+      },
+      "about": {
+        "en": "Your Poly Pizza API key (POLY_PIZZA_API_KEY) from https://poly.pizza/settings/api. Sent only in the x-auth-token header to api.poly.pizza and static.poly.pizza. Works for both Poly Pizza and PSX Pizza.",
+        "zh-CN": "在 https://poly.pizza/settings/api 创建的 Poly Pizza API 密钥（POLY_PIZZA_API_KEY）。仅通过 x-auth-token 请求头发送到 api.poly.pizza 与 static.poly.pizza，同时支持 Poly Pizza 和 PSX Pizza。"
+      },
+      "hosts": [
+        "api.poly.pizza",
+        "static.poly.pizza"
+      ]
+    }
+  },
+  "entries": "./entries.mjs",
+  "skills": "./skills",
+  "pages": [
+    {
+      "id": "models",
+      "place": "project",
+      "area": "right",
+      "file": "pages/panel.html",
+      "title": {
+        "en": "Poly Pizza",
+        "zh-CN": "Poly Pizza"
+      }
+    },
+    {
+      "id": "settings",
+      "place": "settings",
+      "file": "pages/settings.html",
+      "title": {
+        "en": "Poly Pizza",
+        "zh-CN": "Poly Pizza"
+      }
+    }
+  ],
+  "try": [
+    {
+      "en": "Search Poly Pizza for CC0 low-poly pine trees under 1,000 triangles and download one into assets/models/polypizza/.",
+      "zh-CN": "在 Poly Pizza 搜索 1000 面以内的 CC0 低多边形松树模型并下载到 assets/models/polypizza/。"
+    },
+    {
+      "en": "Find retro PSX-style props on PSX Pizza (site=psx) for a haunted hallway and download the best match with its thumbnail.",
+      "zh-CN": "在 PSX Pizza（site=psx）找几个复古 PS1 风格的恐怖走廊道具，下载最合适的一个并附带缩略图。"
+    },
+    {
+      "en": "Browse animated low-poly animals by Quaternius on Poly Pizza and import one ready for Three.js.",
+      "zh-CN": "查看作者 Quaternius 在 Poly Pizza 上的带动画低多边形动物模型，并导入一个可直接用于 Three.js 的 GLB。"
+    }
+  ]
+}
